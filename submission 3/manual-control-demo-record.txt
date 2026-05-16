@@ -1,0 +1,39 @@
+CARLA manual control demo record
+================================
+
+Date checked: 2026-05-12
+Remote GUI URL: http://34.228.166.145:6080/vnc.html
+Remote GUI password: carla2026
+Display: AWS X display :99, exposed through x11vnc/noVNC
+
+Manual control command:
+
+DISPLAY=:99 SDL_VIDEODRIVER=x11 /home/ubuntu/carla-client-venv/bin/python /home/ubuntu/manual_control.py --host 127.0.0.1 --port 2000 --res 960x540
+
+Keyboard demo method:
+
+The manual_control.py pygame window was focused on DISPLAY=:99 and keyboard
+events were sent with xdotool, equivalent to pressing the keys through noVNC.
+
+Operations demonstrated:
+
+- Accelerating: held W for 3 seconds
+  Result: speed reached 67.25 km/h, throttle 1.00
+- Braking: held S for 2 seconds
+  Result: speed reduced to 15.33 km/h, brake 1.00
+- Steering left: held A for 1 second
+  Result: steer -0.60
+- Steering right: held D for 1 second
+  Result: steer 0.60
+- Reversing: pressed Q, then held W for 3 seconds
+  Result: reverse True, speed reached 52.92 km/h
+- Changing weather: pressed C
+  Result: cloudiness changed from 10.0 to 5.0 and sun altitude from 30.0 to 45.0
+- Switching cameras/views: pressed Tab, then N
+  Result: screenshots captured after both camera switch events
+
+Screenshots:
+
+- /Users/wajidabdul/Documents/Codex/2026-05-11/install-carla-on-my-local-machine/manual-control-after-tab.png
+- /Users/wajidabdul/Documents/Codex/2026-05-11/install-carla-on-my-local-machine/manual-control-after-n.png
+- /Users/wajidabdul/Documents/Codex/2026-05-11/install-carla-on-my-local-machine/manual-control-live.png

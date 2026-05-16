@@ -1,0 +1,43 @@
+CARLA server launch record
+==========================
+
+Date checked: 2026-05-12
+AWS instance: i-0ff4409dc28734d3c
+Public endpoint: 34.228.166.145:2000
+
+Command used to start the simulator server:
+
+docker run --rm --name carla-server --privileged --gpus all --net=host carlasim/carla:0.9.16 /bin/bash ./CarlaUE4.sh -RenderOffScreen -nosound -world-port=2000
+
+Verification:
+
+- systemd service: carla-server.service active/running
+- Docker container: carla-server running from carlasim/carla:0.9.16
+- CARLA RPC port: 34.228.166.145:2000 reachable from local machine
+- AWS host DISPLAY: empty
+- X11 socket directory: /tmp/.X11-unix exists but has no active display socket
+
+Window status:
+
+The simulator server is running in offscreen mode. A visible simulator window
+was not opened because this AWS instance is headless and has no active graphical
+display session.
+
+GUI launch record
+=================
+
+Date checked: 2026-05-12
+Display used: Xvfb virtual desktop on DISPLAY=:99, 1280x720x24
+Screenshot: /Users/wajidabdul/Documents/Codex/2026-05-11/install-carla-on-my-local-machine/carla-window-gui.png
+
+Command used to start the GUI simulator:
+
+docker run -d --cidfile /tmp/carla-gui.cid --name carla-gui --privileged --gpus all --net=host -e DISPLAY=:99 -v /tmp/.X11-unix:/tmp/.X11-unix carlasim/carla:0.9.16 /bin/bash ./CarlaUE4.sh -nosound -world-port=2000
+
+GUI verification:
+
+- Docker container: carla-gui running from carlasim/carla:0.9.16
+- X window: "CarlaUE4" / "CarlaUE4-Linux-Shipping" opened on DISPLAY=:99
+- Screenshot captured successfully: carla-window-gui.png
+- NVIDIA process: CarlaUE4-Linux-Shipping using the Tesla T4
+- CARLA RPC ports: 2000, 2001, and 2002 listening
