@@ -1,0 +1,19 @@
+{
+  "commands": [
+    "$ErrorActionPreference = 'Stop'",
+    "$work = 'C:\\carla-work'",
+    "$desktop = 'C:\\Users\\Administrator\\Desktop'",
+    "New-Item -ItemType Directory -Force -Path $work, $desktop | Out-Null",
+    "$installScript = @'\n$installer = \"C:\\carla-setup\\nvidia\\nvidia-grid-driver-full.exe\"\nWrite-Host \"Launching verified NVIDIA driver installer...\"\nStart-Process -FilePath $installer -Wait\nWrite-Host \"Installer closed. Reboot Windows after the install completes.\"\nRead-Host \"Press Enter to close\"\n'@",
+    "$startScript = @'\n$root = \"C:\\carla-setup\\CARLA_0.9.16\"\nSet-Location $root\nWrite-Host \"Starting CARLA server on port 2000...\"\nStart-Process -FilePath \"$root\\CarlaUE4.exe\" -WorkingDirectory $root -ArgumentList \"-quality-level=Low -carla-rpc-port=2000\"\nWrite-Host \"Wait for CARLA to finish loading, then run the LQR script.\"\nRead-Host \"Press Enter to close\"\n'@",
+    "$runScript = @'\nSet-Location \"C:\\carla-work\"\nWrite-Host \"Running lqr_gui.py...\"\npython .\\lqr_gui.py --map Town04 --controller lqr --target-speed 30 --duration 120\nRead-Host \"Press Enter to close\"\n'@",
+    "Set-Content -Path \"$work\\install_nvidia_driver.ps1\" -Value $installScript",
+    "Set-Content -Path \"$work\\start_carla.ps1\" -Value $startScript",
+    "Set-Content -Path \"$work\\run_lqr.ps1\" -Value $runScript",
+    "Set-Content -Path \"$desktop\\1-install-nvidia-driver.cmd\" -Value 'powershell.exe -ExecutionPolicy Bypass -File C:\\carla-work\\install_nvidia_driver.ps1'",
+    "Set-Content -Path \"$desktop\\2-start-carla.cmd\" -Value 'powershell.exe -ExecutionPolicy Bypass -File C:\\carla-work\\start_carla.ps1'",
+    "Set-Content -Path \"$desktop\\3-run-lqr-gui.cmd\" -Value 'powershell.exe -ExecutionPolicy Bypass -File C:\\carla-work\\run_lqr.ps1'",
+    "New-NetFirewallRule -DisplayName 'CARLA RPC 2000-2001' -Direction Inbound -Action Allow -Protocol TCP -LocalPort 2000-2001 -ErrorAction SilentlyContinue | Out-Null",
+    "Get-ChildItem \"$desktop\\*-*.cmd\" | Select-Object Name, FullName | Format-Table -AutoSize"
+  ]
+}

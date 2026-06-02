@@ -1,0 +1,16 @@
+{
+  "commands": [
+    "$ErrorActionPreference = 'Continue'",
+    "Write-Output '=== GPU ==='",
+    "nvidia-smi 2>&1 | Out-String | Write-Output",
+    "Write-Output '=== Python ==='",
+    "python --version 2>&1 | Out-String | Write-Output",
+    "py --version 2>&1 | Out-String | Write-Output",
+    "pip --version 2>&1 | Out-String | Write-Output",
+    "Write-Output '=== Disk ==='",
+    "Get-PSDrive C | Out-String | Write-Output",
+    "Write-Output '=== Web ==='",
+    "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12",
+    "(Invoke-WebRequest -UseBasicParsing -Uri https://www.python.org -Method Head).StatusCode | Write-Output"
+  ]
+}

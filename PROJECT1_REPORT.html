@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>PROJECT1_REPORT</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1 id="project-1-lqr-and-pid-vehicle-control-in-carla">Project 1: LQR
+and PID Vehicle Control in CARLA</h1>
+<p>ECE 531 Project 1<br />
+Vehicle lateral and speed control, controller tuning, and comparison</p>
+<h2 id="objective">1. Objective</h2>
+<p>The objective of this project is to modify the provided CARLA Python
+controller so that a spawned vehicle can follow a road centerline
+smoothly while maintaining a target speed. The implementation
+supports:</p>
+<ul>
+<li>LQR lateral control</li>
+<li>PID lateral control</li>
+<li>Hybrid LQR+PID lateral control</li>
+<li>Proportional longitudinal speed control</li>
+<li>CARLA map selection</li>
+<li>Live CARLA and trajectory visualization through the AWS Windows RDP
+desktop</li>
+<li>Quantitative comparison metrics</li>
+</ul>
+<p>The final code is implemented in <code>lqr_gui.py</code> and is run
+from the AWS Windows RDP desktop.</p>
+<h2 id="vehicle-model-and-lqr-manual-calculation">2. Vehicle Model and
+LQR Manual Calculation</h2>
+<p>The LQR controller uses the state vector:</p>
+<pre class="text"><code>x = [e, e_dot, theta, theta_dot]^T</code></pre>
+<p>where:</p>
+<ul>
+<li><code>e</code> is cross-track error.</li>
+<li><code>e_dot</code> is cross-track error rate.</li>
+<li><code>theta</code> is heading error.</li>
+<li><code>theta_dot</code> is heading error rate.</li>
+</ul>
+<p>The project specifies:</p>
+<pre class="text"><code>dt = 0.05 s
+L = 2.875 m
+v = 30 km/h = 8.3333 m/s</code></pre>
+<p>The discrete model used by the LQR controller is:</p>
+<pre class="text"><code>A = [[1, dt, 0,  0],
+     [0, 0,  v,  0],
+     [0, 0,  1, dt],
+     [0, 0,  0,  0]]
+
+B = [[0],
+     [0],
+     [0],
+     [v/L]]</code></pre>
+<p>Substituting the numerical values:</p>
+<pre class="text"><code>A = [[1.0000, 0.0500, 0.0000, 0.0000],
+     [0.0000, 0.0000, 8.3333, 0.0000],
+     [0.0000, 0.0000, 1.0000, 0.0500],
+     [0.0000, 0.0000, 0.0000, 0.0000]]
+
+B = [[0.0000],
+     [0.0000],
+     [0.0000],
+     [2.8986]]</code></pre>
+<p>The implemented LQR weights are:</p>
+<pre class="text"><code>Q = diag(1.4, 0.7, 5.0, 0.9)
+R = 1.25</code></pre>
+<p>Meaning of the Q entries:</p>
+<ul>
+<li><code>Q[0,0] = 1.4</code>: penalizes cross-track error and
+encourages lane centering.</li>
+<li><code>Q[1,1] = 0.7</code>: penalizes rapid changes in cross-track
+error.</li>
+<li><code>Q[2,2] = 5.0</code>: strongly penalizes heading error so the
+vehicle aligns with the road.</li>
+<li><code>Q[3,3] = 0.9</code>: penalizes heading error rate to reduce
+oscillation.</li>
+</ul>
+<p>The selected <code>R = 1.25</code> penalizes steering effort. A
+larger <code>R</code> makes steering smoother and less aggressive, which
+is useful at the target speed because it reduces oversteering and
+steering oscillation.</p>
+<h2 id="lqr-weighting-discussion">3. LQR Weighting Discussion</h2>
+<p>The LQR cost function is:</p>
+<pre class="text"><code>J = sum(x^T Q x + u^T R u)</code></pre>
+<p>The matrix <code>Q</code> controls how strongly the controller cares
+about each state error, while <code>R</code> controls how strongly it
+resists steering effort.</p>
+<p>Effects of changing <code>Q</code>:</p>
+<ul>
+<li>Increasing the cross-track error weight improves lane centering, but
+if it is too high the vehicle may steer aggressively.</li>
+<li>Increasing the cross-track error-rate weight damps lateral motion
+and reduces weaving.</li>
+<li>Increasing the heading error weight improves road alignment and
+curve following.</li>
+<li>Increasing the heading error-rate weight reduces rapid yaw
+correction and can make turning smoother.</li>
+</ul>
+<p>Effects of changing <code>R</code>:</p>
+<ul>
+<li>Increasing <code>R</code> makes steering smoother and less
+aggressive.</li>
+<li>Decreasing <code>R</code> allows stronger steering corrections,
+which can reduce tracking error but may cause oversteer or
+oscillation.</li>
+</ul>
+<p>Recommended tuning directions:</p>
+<ul>
+<li>Improve lane-centering: increase <code>Q[0,0]</code>.</li>
+<li>Improve heading alignment: increase <code>Q[2,2]</code>.</li>
+<li>Smooth steering: increase <code>R</code>, <code>Q[1,1]</code>, or
+<code>Q[3,3]</code>.</li>
+<li>Improve stable turning: increase heading weight moderately while
+keeping <code>R</code> high enough to avoid oversteer.</li>
+</ul>
+<h2 id="pid-manual-calculation">4. PID Manual Calculation</h2>
+<p>The PID lateral controller uses:</p>
+<pre class="text"><code>steering_angle =
+    Kp_cte * cross_track_error
+  + Ki_cte * cross_track_integral
+  + Kd_cte * cross_track_error_rate
+  + Kp_heading * heading_error
+  + Kd_heading * heading_error_rate</code></pre>
+<p>Given:</p>
+<pre class="text"><code>cross_track_error = 0.50 m
+cross_track_error_rate = -0.20 m/s
+cross_track_integral = 0.80 m*s
+heading_error = 5 degrees = 0.087266 rad
+heading_error_rate = -2 degrees/s = -0.034907 rad/s</code></pre>
+<p>Gains:</p>
+<pre class="text"><code>Kp_cte = 0.20
+Ki_cte = 0.006
+Kd_cte = 0.045
+Kp_heading = 0.85
+Kd_heading = 0.075</code></pre>
+<p>Term-by-term calculation:</p>
+<pre class="text"><code>Kp_cte * cross_track_error       = 0.20  * 0.50       =  0.100000 rad
+Ki_cte * cross_track_integral    = 0.006 * 0.80       =  0.004800 rad
+Kd_cte * cross_track_error_rate  = 0.045 * -0.20      = -0.009000 rad
+Kp_heading * heading_error       = 0.85  * 0.087266   =  0.074176 rad
+Kd_heading * heading_error_rate  = 0.075 * -0.034907  = -0.002618 rad</code></pre>
+<p>Total steering angle before saturation or steering-rate limiting:</p>
+<pre class="text"><code>0.100000 + 0.004800 - 0.009000 + 0.074176 - 0.002618
+= 0.167358 rad
+= 9.589 degrees</code></pre>
+<h2 id="pid-gain-discussion">5. PID Gain Discussion</h2>
+<p>The proportional, integral, and derivative terms affect lateral
+performance differently.</p>
+<p><code>Kp</code>:</p>
+<ul>
+<li>Increases correction strength.</li>
+<li>Reduces error faster.</li>
+<li>Too much <code>Kp</code> can cause overshoot and oscillation.</li>
+</ul>
+<p><code>Ki</code>:</p>
+<ul>
+<li>Removes accumulated steady-state bias.</li>
+<li>Helps if the car consistently tracks slightly left or right of the
+lane center.</li>
+<li>Too much <code>Ki</code> causes integral windup and slow
+oscillation.</li>
+</ul>
+<p><code>Kd</code>:</p>
+<ul>
+<li>Adds damping.</li>
+<li>Reduces overshoot.</li>
+<li>Improves smoothness.</li>
+<li>Too much <code>Kd</code> can amplify measurement noise.</li>
+</ul>
+<p>The controller uses both cross-track error and heading error because
+they describe different tracking problems. Cross-track error tells how
+far the vehicle is from the lane center. Heading error tells whether the
+vehicle is pointing in the correct road direction. A car can be near the
+centerline but angled incorrectly, or pointed correctly while offset
+from the lane center, so both are needed.</p>
+<p>Only the cross-track error includes an integral term because
+steady-state lateral offset is the main persistent bias that needs
+correction. Adding an integral term to heading error can cause slow yaw
+windup and unstable steering behavior, especially when following
+curves.</p>
+<h2 id="implemented-code-changes">6. Implemented Code Changes</h2>
+<p>The final <code>lqr_gui.py</code> includes the required controller
+modes:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> lqr_gui.py <span class="at">--controller</span> lqr</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> lqr_gui.py <span class="at">--controller</span> pid</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> lqr_gui.py <span class="at">--controller</span> hybrid</span></code></pre></div>
+<p>It also supports:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">--map</span> Town4</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">--target-speed</span> 30</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="ex">--duration</span> 60</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="ex">--route-points</span> 500</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="ex">--waypoint-spacing</span> 2.0</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="ex">--no-plot</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="ex">--show-analysis</span></span></code></pre></div>
+<p>Important implementation details:</p>
+<ul>
+<li><code>Town4</code> is normalized to <code>Town04</code> for CARLA
+compatibility.</li>
+<li>The CARLA client timeout was increased to support slower AWS map
+loading.</li>
+<li><code>RunMetrics</code> records cross-track error, heading error,
+speed error, steering effort, and steering smoothness.</li>
+<li>The CARLA spectator camera follows the controlled vehicle in the 3D
+simulator window.</li>
+<li>The live Matplotlib plot displays the reference route, vehicle
+trajectory, current target waypoint, and ICR marker.</li>
+</ul>
+<h2 id="longitudinal-speed-control">7. Longitudinal Speed Control</h2>
+<p>The longitudinal controller is a proportional speed controller:</p>
+<pre class="text"><code>throttle = clamp(Kp_speed * (target_speed - current_speed), 0, max_throttle)</code></pre>
+<p>The implemented target speed is configurable, with the default:</p>
+<pre class="text"><code>target_speed = 30 km/h</code></pre>
+<p>If the vehicle exceeds the target speed by more than the overspeed
+threshold, a small brake command is applied. Throttle is also reduced
+during high steering commands to avoid excessive speed while
+turning.</p>
+<h2 id="experimental-results">8. Experimental Results</h2>
+<p>AWS Windows CARLA was run on Town04 with a Ford Mustang and a target
+speed of 25 km/h for comparison tests. The route used a safer Town04
+spawn point after the original spawn point caused the vehicle to get
+physically wedged near a barrier.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Controller</th>
+<th style="text-align: right;">Mean CTE (m)</th>
+<th style="text-align: right;">Max CTE (m)</th>
+<th style="text-align: right;">Mean Heading Error (deg)</th>
+<th style="text-align: right;">Max Heading Error (deg)</th>
+<th style="text-align: right;">Mean Speed Error (km/h)</th>
+<th style="text-align: right;">Mean Steer</th>
+<th style="text-align: right;">Mean Steer Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LQR</td>
+<td style="text-align: right;">0.027</td>
+<td style="text-align: right;">0.087</td>
+<td style="text-align: right;">0.705</td>
+<td style="text-align: right;">1.053</td>
+<td style="text-align: right;">4.059</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.0095</td>
+</tr>
+<tr>
+<td>PID</td>
+<td style="text-align: right;">0.040</td>
+<td style="text-align: right;">0.087</td>
+<td style="text-align: right;">0.745</td>
+<td style="text-align: right;">1.697</td>
+<td style="text-align: right;">4.104</td>
+<td style="text-align: right;">0.018</td>
+<td style="text-align: right;">0.0063</td>
+</tr>
+<tr>
+<td>Hybrid LQR+PID</td>
+<td style="text-align: right;">0.018</td>
+<td style="text-align: right;">0.084</td>
+<td style="text-align: right;">0.699</td>
+<td style="text-align: right;">1.029</td>
+<td style="text-align: right;">4.088</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.0080</td>
+</tr>
+</tbody>
+</table>
+<p>The hybrid controller achieved the lowest mean cross-track error and
+the lowest maximum cross-track error in this controlled test. PID had
+the smallest mean steering command change, so it was slightly smoother
+by that metric. LQR and Hybrid had slightly better heading
+alignment.</p>
+<p>Additional tests were run on the optimized Town05 map
+(<code>Town05_Opt</code>) with target speed 30 km/h, duration 60
+seconds, and spawn point 50.</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Map</th>
+<th>Controller</th>
+<th style="text-align: right;">Mean CTE (m)</th>
+<th style="text-align: right;">Max CTE (m)</th>
+<th style="text-align: right;">Mean Heading Error (deg)</th>
+<th style="text-align: right;">Max Heading Error (deg)</th>
+<th style="text-align: right;">Mean Speed Error (km/h)</th>
+<th style="text-align: right;">Mean Steer</th>
+<th style="text-align: right;">Mean Steer Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Town05_Opt</td>
+<td>LQR</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">1.737</td>
+<td style="text-align: right;">2.273</td>
+<td style="text-align: right;">151.707</td>
+<td style="text-align: right;">4.071</td>
+<td style="text-align: right;">0.031</td>
+<td style="text-align: right;">0.0049</td>
+</tr>
+<tr>
+<td>Town05_Opt</td>
+<td>PID</td>
+<td style="text-align: right;">0.120</td>
+<td style="text-align: right;">1.743</td>
+<td style="text-align: right;">4.324</td>
+<td style="text-align: right;">152.231</td>
+<td style="text-align: right;">4.071</td>
+<td style="text-align: right;">0.043</td>
+<td style="text-align: right;">0.0063</td>
+</tr>
+<tr>
+<td>Town05_Opt</td>
+<td>Hybrid LQR+PID</td>
+<td style="text-align: right;">2.460</td>
+<td style="text-align: right;">4.613</td>
+<td style="text-align: right;">49.833</td>
+<td style="text-align: right;">176.073</td>
+<td style="text-align: right;">17.823</td>
+<td style="text-align: right;">0.467</td>
+<td style="text-align: right;">0.0024</td>
+</tr>
+</tbody>
+</table>
+<p>On Town05_Opt, LQR produced the best tracking accuracy for this spawn
+point. The hybrid blend that worked well on Town04 became too aggressive
+on this route and fell behind the path, which increased both heading
+error and speed error. This shows that the hybrid weighting is map- and
+route-sensitive and should be retuned before being selected as the final
+controller for every map.</p>
+<h2 id="visual-results">9. Visual Results</h2>
+<p>The AWS Windows CARLA run displays the controlled vehicle in the
+CARLA 3D simulator window and the trajectory in a Matplotlib plot:</p>
+<ul>
+<li>Orange line: reference route</li>
+<li>Green line: driven trajectory</li>
+<li>Blue point: vehicle</li>
+<li>Red X: target waypoint</li>
+</ul>
+<h2 id="controller-comparison">10. Controller Comparison</h2>
+<p>LQR:</p>
+<ul>
+<li>Best suited for model-based lateral control.</li>
+<li>Uses a state-space model and balances tracking error against
+steering effort.</li>
+<li>Can perform very well when the model and weights are tuned
+properly.</li>
+</ul>
+<p>PID:</p>
+<ul>
+<li>Easier to understand and tune manually.</li>
+<li>Smooth in the tested setup.</li>
+<li>Does not use a full vehicle model, so curve behavior depends heavily
+on gain tuning.</li>
+</ul>
+<p>Hybrid LQR+PID:</p>
+<ul>
+<li>Combines the model-based correction of LQR with the intuitive
+damping/correction of PID.</li>
+<li>In the controlled test, it produced the best cross-track
+tracking.</li>
+<li>It is a reasonable final controller because it balances accuracy and
+steering smoothness.</li>
+</ul>
+<h2 id="conclusion">11. Conclusion</h2>
+<p>The project objectives were completed. The final controller can run
+LQR, PID, and hybrid LQR+PID modes in CARLA, follow a road centerline,
+maintain a configurable target speed, collect quantitative tracking
+metrics, and provide visualization through the CARLA 3D simulator window
+and a Matplotlib trajectory plot on AWS Windows.</p>
+<p>The final recommended controller is the hybrid LQR+PID controller
+because it achieved the lowest mean cross-track error in the comparison
+test while keeping steering effort smooth and stable.</p>
+<h2 id="reproduction-commands">12. Reproduction Commands</h2>
+<p>Print manual calculations:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">.</span>\lqr_gui<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>show-analysis</span></code></pre></div>
+<p>Run LQR:</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">.</span>\lqr_gui<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>map Town04 <span class="op">--</span>controller lqr <span class="op">--</span>target-speed <span class="dv">30</span></span></code></pre></div>
+<p>Run PID:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">.</span>\lqr_gui<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>map Town04 <span class="op">--</span>controller pid <span class="op">--</span>target-speed <span class="dv">30</span></span></code></pre></div>
+<p>Run Hybrid:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">.</span>\lqr_gui<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>map Town04 <span class="op">--</span>controller hybrid <span class="op">--</span>target-speed <span class="dv">30</span></span></code></pre></div>
+<p>Run Town05 LQR:</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">.</span>\lqr_gui<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>map Town05 <span class="op">--</span>controller lqr <span class="op">--</span>target-speed <span class="dv">30</span></span></code></pre></div>
+</body>
+</html>

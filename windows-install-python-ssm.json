@@ -1,0 +1,16 @@
+{
+  "commands": [
+    "$ErrorActionPreference = 'Stop'",
+    "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12",
+    "New-Item -ItemType Directory -Force -Path C:\\carla-setup | Out-Null",
+    "$pythonUrl = 'https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe'",
+    "$pythonInstaller = 'C:\\carla-setup\\python-3.10.11-amd64.exe'",
+    "Invoke-WebRequest -UseBasicParsing -Uri $pythonUrl -OutFile $pythonInstaller",
+    "Start-Process -FilePath $pythonInstaller -ArgumentList '/quiet InstallAllUsers=1 PrependPath=1 Include_pip=1 Include_test=0' -Wait",
+    "$env:Path = [System.Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [System.Environment]::GetEnvironmentVariable('Path','User')",
+    "python --version",
+    "pip --version",
+    "python -m pip install --upgrade pip",
+    "python -m pip install numpy matplotlib pygame pillow"
+  ]
+}

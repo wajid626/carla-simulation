@@ -1,0 +1,10 @@
+{
+  "commands": [
+    "$ErrorActionPreference = 'Stop'",
+    "$installScript = @'\n$installer = \"C:\\carla-setup\\nvidia\\nvidia-grid-driver-full.exe\"\nWrite-Host \"Launching verified NVIDIA driver installer...\"\nWrite-Host \"Installer: $installer\"\nStart-Process -FilePath $installer -Wait\nWrite-Host \"Installer closed. Reboot Windows after the install completes.\"\nRead-Host \"Press Enter to close\"\n'@",
+    "Set-Content -Path 'C:\\carla-work\\install_nvidia_driver.ps1' -Value $installScript",
+    "Set-Content -Path 'C:\\Users\\Administrator\\Desktop\\1-install-nvidia-driver.cmd' -Value 'powershell.exe -ExecutionPolicy Bypass -File C:\\carla-work\\install_nvidia_driver.ps1'",
+    "Get-Content 'C:\\carla-work\\install_nvidia_driver.ps1'",
+    "Get-Item 'C:\\carla-setup\\nvidia\\nvidia-grid-driver-full.exe' | Select-Object FullName, Length | Format-List"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "commands": [
+    "$ErrorActionPreference = 'Stop'",
+    "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12",
+    "New-Item -ItemType Directory -Force -Path C:\\carla-setup\\nvidia | Out-Null",
+    "$driverUrl = 'https://ec2-windows-nvidia-drivers.s3.amazonaws.com/latest/596.36_grid_win10_win11_server2022_64bit_dch_international_aws_swl.exe'",
+    "$driverInstaller = 'C:\\carla-setup\\nvidia\\nvidia-grid-driver.exe'",
+    "Invoke-WebRequest -UseBasicParsing -Uri $driverUrl -OutFile $driverInstaller",
+    "Write-Output \"Downloaded NVIDIA driver to $driverInstaller\"",
+    "Start-Process -FilePath $driverInstaller -ArgumentList '-s' -Wait",
+    "Write-Output 'NVIDIA installer completed. Reboot required.'"
+  ]
+}
