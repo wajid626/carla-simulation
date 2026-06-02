@@ -6,11 +6,14 @@
 - `PROJECT1_REPORT.pdf` - final technical report.
 - `PROJECT1_REPORT.md` - editable source for the final technical report.
 - `DEMO_INSTRUCTIONS.md` - instructions for recording the 1-2 minute demo from the AWS Windows RDP desktop.
+- `project1_lqr_demo.mp4` - 1-2 minute controller demo video showing CARLA camera output and live LQR trajectory.
+- `project1_submission.zip` - final submission bundle including the report, controller, Windows setup files, and demo video.
 - `Project 1.pdf` - original assignment specification.
 
 ## AWS Windows Setup Files
 
 - `aws-windows-carla-user-data.ps1` - Windows EC2 boot helper used when the AWS Windows instance was created.
+- `record_windows_demo.py` - Windows/CARLA helper used to record the side-by-side camera and trajectory demo video.
 - `windows-inventory-ssm.json` - SSM command payload for checking Windows/Python/GPU state.
 - `windows-install-python-ssm.json` - SSM command payload for installing Python and controller dependencies.
 - `windows-install-nvidia-ssm.json` - original SSM command payload for the NVIDIA driver install attempt.
